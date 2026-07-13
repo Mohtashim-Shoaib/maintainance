@@ -129,6 +129,28 @@ var get_prompt_fields = () => {
 	];
 };
 
+function apply_available_stock_prompt_size(dialog) {
+	if (!dialog || !dialog.$wrapper) {
+		return;
+	}
+
+	dialog.$wrapper.addClass("available-stock-prompt");
+	dialog.$wrapper.find(".modal-dialog").css({
+		width: "calc(100vw - 32px)",
+		"max-width": "calc(100vw - 32px)",
+		margin: "10px auto"
+	});
+	dialog.$wrapper.find(".modal-content").css("min-height", "70vh");
+	dialog.$wrapper.find(".modal-body").css({
+		"min-height": "calc(70vh - 120px)",
+		"overflow-y": "visible"
+	});
+	dialog.$wrapper.find(".awesomplete ul").css({
+		"max-height": "45vh",
+		"overflow-y": "auto"
+	});
+}
+
 // Then define the client script for the form
 frappe.ui.form.on('Request Form', {
 	refresh: function (frm) {
@@ -137,12 +159,12 @@ frappe.ui.form.on('Request Form', {
 	prepare_custom_button(frm) {
 		frm.add_custom_button(__('Get Available Stock'), () => {
 			let fields = get_prompt_fields();
-			frappe.prompt(fields, (values) => {
-				// Handle the values from the prompt
+			let dialog = frappe.prompt(fields, (values) => {
 				console.log('Prompt values:', values);
-				// Call the method to get available stock based on the item_code from prompt
 				get_available_stock(frm, values.item_code);
 			}, __("Set Values"), __("Get Stock"));
+
+			apply_available_stock_prompt_size(dialog);
 		});
 	}
 });

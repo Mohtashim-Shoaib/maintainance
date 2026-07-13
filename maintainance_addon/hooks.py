@@ -10,7 +10,9 @@ app_license = "MIT"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/maintainance_addon/css/maintainance_addon.css"
-# app_include_js = "/assets/maintainance_addon/js/maintainance_addon.js"
+app_include_js = [
+	"/assets/maintainance_addon/js/maintainance_status_list.js?v=2",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/maintainance_addon/css/maintainance_addon.css"
@@ -28,7 +30,11 @@ app_license = "MIT"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {
+	"Request Form": "public/js/maintainance_status_list.js",
+	"Machine Parts Issuance": "public/js/maintainance_status_list.js",
+	"General Item Issuance": "public/js/maintainance_status_list.js",
+}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
